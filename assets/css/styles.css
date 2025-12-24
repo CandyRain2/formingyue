@@ -367,7 +367,7 @@ img {
 /*=============== SEND ===============*/
 .send__container {
   position: relative;
-  grid-template-columns: 200px;
+  grid-template-columns: 200px; /* Mobile: 1 column */
   justify-content: center;
   row-gap: 3rem;
   padding-top: 1.5rem;
@@ -375,11 +375,41 @@ img {
 
 .send__card {
   text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.send__card:hover {
+  transform: translateY(-5px);
 }
 
 .send__img {
-  width: 180px;
+  width: 150px;
+  height: 150px;
   margin-bottom: .75rem;
+}
+
+/* Avatar Circle Wrapper */
+.send__img-circle-wrapper {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--white-color);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  overflow: hidden; /* Ensure image stays inside circle */
+  background-color: var(--body-color); /* Fallback */
+}
+
+.character-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.send__card:hover .character-img {
+  transform: scale(1.1);
 }
 
 .send__title {
@@ -390,6 +420,7 @@ img {
 .send__description {
   font-size: var(--small-font-size);
   padding-inline: 1.5rem;
+  opacity: 0.8;
 }
 
 .send__snow-1, 
@@ -397,6 +428,7 @@ img {
 .send__snow-3 {
   width: 50px;
   position: absolute;
+  pointer-events: none;
 }
 
 .send__snow-1 {
@@ -431,9 +463,27 @@ img {
   margin-bottom: 2rem;
 }
 
-.celebrate__img {
-  width: 320px;
+.celebrate__img-wrapper {
   justify-self: center;
+  width: 320px;
+  position: relative;
+  border: 8px solid var(--white-color);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  transform: rotate(-3deg); /* Slight tilt for style */
+}
+
+.celebrate__img {
+  width: 100%;
+  display: block; /* Remove bottom space */
+}
+
+.custom-celebrate-photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block; /* Remove bottom space */
+  border-radius: 4px; /* Slightly smaller radius than wrapper to fit snugly */
 }
 
 .celebrate__snow-1, 
@@ -583,10 +633,10 @@ img {
 .letter-container {
     background-color: #fdfbf7;
     width: 90%;
-    max-width: 500px;
+    max-width: 600px; /* Increased from 500px for a wider look */
     height: auto;
-    min-height: 400px;
-    padding: 3rem 2rem;
+    min-height: 320px; /* Reduced from 400px to make it flatter */
+    padding: 3rem 3rem 2rem; /* Wider horizontal padding */
     border-radius: 5px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 30px rgba(0,0,0,0.05);
     position: relative;
@@ -600,8 +650,46 @@ img {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    /* Paper texture lines effect (optional) */
-    background-image: repeating-linear-gradient(#fdfbf7 0px, #fdfbf7 24px, #e8e8e8 25px);
+    
+    /* Dynamic Color Variable */
+    --letter-color: transparent; 
+    --bg-opacity: 0.08; /* Very faint background opacity */
+    
+    border: 5px solid var(--letter-color);
+    background-color: #fdfbf7; /* Default paper color */
+    overflow: hidden; /* Keep decorations inside */
+    
+    /* Remove lines, add dynamic faint background tint */
+    background-image: none;
+}
+
+/* Specific background tint when active */
+.letter-container[style*="--letter-color"] {
+    background-color: color-mix(in srgb, var(--letter-color), #fdfbf7 92%);
+}
+
+/* Decorative Corner Curves */
+.letter-container::before,
+.letter-container::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 3px double var(--letter-color); /* Double line for elegance */
+    opacity: 0.4;
+    pointer-events: none;
+    transition: border-color 0.3s;
+}
+
+.letter-container::before {
+    top: -60px;
+    left: -60px;
+}
+
+.letter-container::after {
+    bottom: -60px;
+    right: -60px;
 }
 
 .letter-overlay.show .letter-container {
@@ -609,22 +697,49 @@ img {
 }
 
 .letter-content {
-    font-size: 1.5rem;
-    line-height: 1.6;
     width: 100%;
     transition: opacity 0.2s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+    
+    /* Default Typography */
+    font-size: 1.5rem;
+    line-height: 2.5rem; /* Matches grid line height */
+}
+
+/* Standardize body text within letter */
+.letter-body {
+    font-size: 1.5rem;
+    line-height: 2.5rem;
+    width: 100%;
+    margin: 0;
+    /* Ensure text sits on lines: 
+       If font-size is 1.5rem (24px) and line-height is 2.5rem (40px), 
+       the text is vertically centered in the 40px block.
+       The line is at the bottom.
+       This usually looks correct for handwriting on lined paper.
+    */
 }
 
 .letter-hint {
-    position: absolute;
-    bottom: 1rem;
-    font-size: 0.8rem;
-    color: #999;
-    font-family: var(--body-font);
-    opacity: 0.7;
+    /* Removed from HTML but keeping style just in case of revert, or better to remove/hide */
+    display: none; 
+}
+
+.letter-signature {
+    text-align: right;
+    margin-top: 2rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+    line-height: 2.5rem;
 }
 
 /*=============== BREAKPOINTS ===============*/
+/* ... (Keep existing breakpoints) ... */
 /* For medium devices */
 @media screen and (min-width: 576px) {
   .home__village {
@@ -638,6 +753,12 @@ img {
   .celebrate__container {
     grid-template-columns: .6fr;
     justify-content: center;
+  }
+  
+  /* Send container medium: 2 columns */
+  .send__container {
+    grid-template-columns: repeat(2, 200px);
+    column-gap: 5rem;
   }
 }
 
@@ -671,11 +792,11 @@ img {
     width: 350px;
     bottom: 20rem;
   }
-
-  .send__container {
-    grid-template-columns: repeat(2, 200px);
-    column-gap: 5rem;
-  }
+  
+  /* Send container large tablet: keep 2 columns or go to 4? 
+     For 4 items, 2x2 is good for tablet. 
+     Currently keeping it as defined in medium above.
+  */
 }
 
 /* For large devices */
@@ -714,9 +835,10 @@ img {
     bottom: 3.5rem;
   }
 
+  /* Update Send Container for 4 items */
   .send__container {
-    grid-template-columns: repeat(3, 220px);
-    column-gap: 7.5rem;
+    grid-template-columns: repeat(4, 200px); /* 4 Columns */
+    column-gap: 3rem; /* Reduced gap to fit 4 */
     padding-top: 3rem;
   }
   .send__img {
@@ -746,7 +868,7 @@ img {
   .celebrate__data .section__title {
     text-align: initial;
   }
-  .celebrate__img {
+  .celebrate__img-wrapper {
     width: 500px;
   }
   .celebrate__snow-1 {
