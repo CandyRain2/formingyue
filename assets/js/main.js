@@ -93,3 +93,59 @@ sr.reveal(`.about__data, .celebrate__img`, {origin: 'right'})
 sr.reveal(`.about__img, .celebrate__data`, {origin: 'left'})
 sr.reveal(`.send__card`, {interval: 100})
 sr.reveal(`.footer`)
+
+
+/*=============== LETTER MODAL ===============*/
+const letterData = [
+    "<span style='font-size: 2rem'>To: Mingyue</span><br><br>From: candyrain",
+    "Merry Christmas! 🎄<br><br>在这个寒冷的冬天，<br>愿我的祝福能给你带来一丝温暖。",
+    "愿你的笑容像圣诞的灯火一样明亮，<br>愿你的生活像糖果一样甜蜜。",
+    "新的一年，<br>希望你能心想事成，万事如意。<br>天天开心，不仅是圣诞节！",
+    "<span style='font-size: 1.5rem'>Best Wishes!</span><br><br>Candyrain <br> 2024.12.24",
+    "(Click again to close)"
+];
+
+let currentPageIndex = 0;
+const letterOverlay = document.getElementById('letter-overlay');
+const letterContainer = document.getElementById('letter-container');
+const letterContent = document.getElementById('letter-content');
+const openLetterBtn = document.getElementById('open-letter-btn');
+
+if(openLetterBtn) {
+    openLetterBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        currentPageIndex = 0;
+        showLetterPage(currentPageIndex);
+        if(letterOverlay) letterOverlay.classList.add('show');
+    });
+}
+
+if(letterContainer) {
+    letterContainer.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent bubbling if we added click to overlay to close
+        currentPageIndex++;
+        if (currentPageIndex < letterData.length) {
+            // Simple fade out/in effect
+            if(letterContent) {
+                letterContent.style.opacity = 0;
+                setTimeout(() => {
+                    showLetterPage(currentPageIndex);
+                    letterContent.style.opacity = 1;
+                }, 200);
+            }
+        } else {
+            if(letterOverlay) letterOverlay.classList.remove('show');
+        }
+    });
+}
+
+function showLetterPage(index) {
+    if(letterContent) letterContent.innerHTML = letterData[index];
+}
+
+// Optional: Close when clicking outside the letter
+if(letterOverlay) {
+    letterOverlay.addEventListener('click', () => {
+        letterOverlay.classList.remove('show');
+    });
+}
