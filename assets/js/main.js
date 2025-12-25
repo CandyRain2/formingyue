@@ -97,12 +97,19 @@ sr.reveal(`.footer`)
 
 /*=============== LETTER MODAL & CHARACTER BLESSINGS ===============*/
 const letterData = [
-    "<span style='font-size: 2rem'>To: Mingyue</span><br><br>From: candyrain",
-    "Merry Christmas! 🎄<br><br>在这个寒冷的冬天，<br>愿我的祝福能给你带来一丝温暖。",
-    "愿你的笑容像圣诞的灯火一样明亮，<br>愿你的生活像糖果一样甜蜜。",
-    "新的一年，<br>希望你能心想事成，万事如意。<br>天天开心，不仅是圣诞节！",
-    "<span style='font-size: 1.5rem'>Best Wishes!</span><br><br>Candyrain <br> 2024.12.24",
-    "(Click again to close)"
+    "<span style='font-size: 1.25rem; font-weight: bold;'>亲爱亲爱的明月：</span><br><br>你好，圣诞节快乐！<br><br>这是一封我想到哪写到哪的信，可能因为忙活完这个网站的排版后我脑子已经有点宕机了hh。但这并不代表我在准备礼物的过程中很有压力，我筹备得超级开心的！（想到明月将会是这个网站唯一的访客我直接原地幸福地飞升）仔细想想，一直以来，我个人真正的兴趣其实在于创作而非枯燥的技术钻研？无论是高中阶段做up主剪原神视频还是大一试着自己剪mad，都属于自己在创作方面浅薄的探索吧。",
+    
+    "而我在计算机的细分领域研究中之所以会选择前端也是因为，在当时我的认知里面，这是一个能将交互和技术结合的方向。可惜，在经历了系统性地学习之后，我发现绝大多数岗位并不会在意你的创作能力，相比之下他们对求职者代码技术的工程化能力更有要求，算是理想很丰满，现实很骨感了。但是！正是系统性的学习让我至少具备了创造一些其他人很难完成的东西的能力，而在这次的创作中，你就是我唯一的观众，嘿嘿。网站是我借助ai两天搭成的，网页头那个很惊艳的视觉效果是我找到的宝藏模版自带的，剩下的板块则是我自己瞎搞的。请尽情享用这份特殊的礼物！",
+    
+    "平心而论，我对现在这种过度商业化的圣诞节挺无感的。但“圣诞节”这个节日，在我的记忆里有着举足轻重的地位。在比你妹妹还小一点的年纪，每年的平安夜晚上，我妈妈会在跟我说“做个好梦”之前，问我想要什么圣诞礼物。她告诉我，圣诞老人会在夜里偷偷溜进小孩子的房间，把礼物放进孩子的袜子里。男孩子嘛，当然是喜欢一些舞枪弄棒的东西，我几乎每年都会想要那个装着火药能发射子弹的信号枪。神奇的是，第二天当我醒来时，我许愿的信号枪会真的出现在我的床头，而床头的袜子里，也总能摸出一封圣诞老人留给我的信。",
+    
+    "大概在我上小学一二年级的时候我已经有点不相信圣诞老人是真的了，因为问同学他们都从来没收到过圣诞老人送的礼物。于是我向妈妈表达了疑问，妈妈笑着把她的手机放在我的床头说帮我逮捕圣诞老人放礼物的实况，但狡猾圣诞老人总是能绕过层层防线轻松地推倒手机，在不露面的情况下把礼物悄悄地送到我手上。长大后和父母的聊天中我才得知，这一切原来是一场团伙作案：妈妈先在熄灯前套出我想要什么礼物，在我睡着后爸爸冲上街头一家店一家店地找礼物，最后买完回家悄悄把礼物放在我床头。",
+    
+    "现在回想起来，我可以说自己是在很小的时候就体验过幸福的孩子。而在写这封信时，回忆起过往的点点滴滴，也让我更加确信，我曾被人深深地爱着。老实说，我并不是一个很勇敢很坚强的人，但是这些被爱的记忆碎片总能支撑我度过眼前的生活，可能这反而是圣诞对我最大的意义吧。",
+    
+    "圣诞树可爱，送你。我也不知道我为什么选择在路边买下了这棵树，但是他真的很可爱啊，而且是你最喜欢的深绿色的！袜子可爱，送你。本来买来准备做圣诞礼物的容器来着，但是发现贺卡打印出来太大了，巧克力放里面又没有保护措施，干脆直接寄给你了。巧克力是我家长在圣诞节每年必买的费列罗，在我们那个小县城已经算是很高级很上档次的东西了，希望你品尝愉快，嘿嘿。<br><br>再次祝你圣诞节快乐！希望新的一年，我们都有追求幸福的勇气！",
+
+    "<div style='text-align: right; margin-top: 3rem; font-size: 1.1rem;'>疏雨<br>2025年12月24日晚</div><br><div style='text-align: right; color: #666; font-size: 0.9rem;'>🎵《Christmas List》</div>"
 ];
 
 const characterBlessings = {
@@ -151,9 +158,15 @@ if(openLetterBtn) {
         currentPageIndex = 0;
         showLetterPage(currentPageIndex);
         if(letterContainer) {
-            letterContainer.style.border = "none"; // Reset border for normal letter
-            letterContainer.style.setProperty('--letter-color', 'transparent'); // Hide decorations
-            letterContainer.style.backgroundColor = '#fdfbf7'; // Reset background
+            // Sky Blue Theme
+            const skyBlue = '#70bbfd';
+            letterContainer.style.border = `5px solid ${skyBlue}`;
+            letterContainer.style.setProperty('--letter-color', skyBlue);
+            letterContainer.style.backgroundColor = `color-mix(in srgb, ${skyBlue}, #fdfbf7 92%)`;
+            
+            // Text Alignment
+            letterContainer.style.textAlign = 'left';
+            letterContainer.style.padding = '4rem 5rem 3rem'; // Adjust padding for left-aligned text
         }
         if(letterOverlay) letterOverlay.classList.add('show');
     });
@@ -169,6 +182,12 @@ characterCards.forEach(card => {
         
         if (blessing) {
              isSinglePageMode = true;
+             
+             // Reset alignment to center for blessings
+             if(letterContainer) {
+                 letterContainer.style.textAlign = 'center';
+                 letterContainer.style.padding = '3rem'; // Reset padding
+             }
              
              // Content with message body and signature at bottom right
              if(letterContent) {

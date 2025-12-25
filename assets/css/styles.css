@@ -436,7 +436,9 @@ img {
 
 .send__snow-1 {
   left: 0;
-  top: 7rem;
+  right: 0;
+  margin: auto;
+  top: 15rem;
   animation: var(--animate-snow-1);
 }
 
@@ -447,7 +449,7 @@ img {
 }
 
 .send__snow-3 {
-  bottom: 9rem;
+  bottom: 5rem;
   left: 0;
   animation: var(--animate-snow-1);
 }
@@ -503,7 +505,7 @@ img {
 
 .celebrate__snow-2 {
   top: 18rem;
-  right: 0;
+  right: 60%;
   animation: var(--animate-snow-2);
 }
 
@@ -636,10 +638,10 @@ img {
 .letter-container {
     background-color: #fdfbf7;
     width: 90%;
-    max-width: 600px; /* Increased from 500px for a wider look */
+    max-width: 750px; /* Increased from 600px */
     height: auto;
-    min-height: 320px; /* Reduced from 400px to make it flatter */
-    padding: 3rem 3rem 2rem; /* Wider horizontal padding */
+    min-height: 500px; /* Increased from 320px */
+    padding: 4rem 4rem 3rem; /* Increased padding */
     border-radius: 5px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 30px rgba(0,0,0,0.05);
     position: relative;
@@ -837,7 +839,7 @@ img {
   }
   .about__snow-2 {
     right: 10rem;
-    bottom: 3.5rem;
+    bottom: 20rem;
   }
 
   /* Update Send Container for 4 items */
@@ -853,15 +855,18 @@ img {
     font-size: var(--normal-font-size);
   }
   .send__snow-1 {
-    left: -1rem;
-    top: -1rem;
+    left: 0;
+    right: 0;
+    margin: auto;
+    top: 10rem;
   }
   .send__snow-2 {
     top: 3rem;
+    right: 0;
   }
   .send__snow-3 {
-    left: 22rem;
-    bottom: 0;
+    bottom: 8rem;
+    left: -1rem;
   }
 
   .celebrate__container {
@@ -881,7 +886,7 @@ img {
     left: 14rem;
   }
   .celebrate__snow-2 {
-    right: 2rem;
+    right: 60%;
   }
 
   .footer__container {
