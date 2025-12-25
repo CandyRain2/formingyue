@@ -245,3 +245,19 @@ if(letterOverlay) {
         letterOverlay.classList.remove('show');
     });
 }
+
+/*==================== KEKE PHOTO INTERACTION ====================*/
+const kekePhoto = document.getElementById('keke-photo');
+if(kekePhoto) {
+    kekePhoto.addEventListener('click', () => {
+        kekePhoto.style.opacity = '0';
+        setTimeout(() => {
+            if(kekePhoto.src.includes('keke.jpg') && !kekePhoto.src.includes('keke_with_hat.jpg')) {
+                kekePhoto.src = 'assets/img/keke_with_hat.jpg';
+            } else {
+                kekePhoto.src = 'assets/img/keke.jpg';
+            }
+            kekePhoto.style.opacity = '1';
+        }, 500);
+    });
+}

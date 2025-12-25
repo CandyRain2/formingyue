@@ -825,7 +825,8 @@ img {
   .about__data .section__title {
     text-align: initial;
   }
-  .about__img {
+  .about__img,
+  .about__keke-wrapper {
     width: 500px;
     order: -1;
   }
@@ -956,4 +957,14 @@ img {
     height: 990px;
     margin-inline: auto;
   }
+}
+
+/* Custom Keke Photo */
+.custom-keke-photo {
+  border-radius: 1rem;
+  border: 4px solid var(--white-color);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  width: 600px;
+  max-width: 100%;
+  justify-self: center;
 }
