@@ -829,6 +829,7 @@ img {
   .about__keke-wrapper {
     width: 500px;
     order: -1;
+    margin-right: -4rem; /* Move photo wrapper to the right */
   }
   .about__snow-1 {
     top: 0;
@@ -966,5 +967,5 @@ img {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   width: 600px;
   max-width: 100%;
-  justify-self: center;
+  justify-self: end; /* Align to right */
 }

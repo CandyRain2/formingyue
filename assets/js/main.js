@@ -258,6 +258,6 @@ if(kekePhoto) {
                 kekePhoto.src = 'assets/img/keke.jpg';
             }
             kekePhoto.style.opacity = '1';
-        }, 500);
+        }, 100);
     });
 }
